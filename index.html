@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador Profesional - DTF & Remeras</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --brand-primary: #2563eb;
+            --brand-hover: #1d4ed8;
+            --brand-light: #eff6ff;
+            --success: #10b981;
+            --success-light: #ecfdf5;
+            --border-color: #e2e8f0;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Sistema de Grillas Responsive */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 14px;
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--text-main);
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        /* Ajuste de padding si tiene prefijo de moneda ($) o porcentaje (%) */
+        .has-prefix input {
+            padding-left: 32px;
+        }
+        .has-suffix input {
+            padding-right: 40px;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 14px;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        input:focus {
+            background-color: #ffffff;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Botones Estilizados */
+        .actions-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit {
+            flex: 2;
+            background: var(--brand-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-submit:hover {
+            background: var(--brand-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            flex: 1;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-reset:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        /* Panel de Resultados Minimalista y Elegante */
+        .results-box {
+            margin-top: 32px;
+            background: #f8fafc;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .results-box.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .results-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 15px;
+        }
+
+        .result-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .result-row .label {
+            color: var(--text-muted);
+        }
+
+        .result-row .value {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .result-row.highlight-total {
+            margin-top: 12px;
+            padding: 18px;
+            background: var(--success-light);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .result-row.highlight-total .label {
+            color: #065f46;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .result-row.highlight-total .value {
+            color: var(--success);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* --- RESPONSIVE / ADAPTACIÓN A PANTALLAS --- */
+        @media (max-width: 768px) {
+            .wrapper {
+                padding: 30px 24px;
+            }
+            header h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .wrapper {
+                padding: 24px 16px;
+                border-radius: var(--radius-md);
+            }
+            .form-grid {
+                grid-template-columns: 1fr; /* Pasa a una sola columna en celular */
+                gap: 16px;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .actions-group {
+                flex-direction: column; /* Botones uno abajo del otro en pantallas chicas */
+            }
+            button {
+                width: 100%;
+                padding: 16px; /* Más cómodo para el touch táctil */
+            }
+            .result-row.highlight-total {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <h1>Cotizador Estampados DTF</h1>
+        <p>Calcula costos de producción y precios finales de venta al instante.</p>
+    </header>
+
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="costoDtf">Costo Metro de DTF</label>
+            <div class="input-wrapper has-prefix has-suffix">
+                <span class="input-prefix">$</span>
+                <input type="number" id="costoDtf" value="8000" placeholder="0.00">
+                <span class="input-suffix">100x57</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="costoRemera">Remera Base (Lisa)</label>
+            <div class="input-wrapper has-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" id="costoRemera" value="4500" placeholder="0.00">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="altoDiseno">Alto del Diseño</label>
+            <div class="input-wrapper has-suffix">
+                <input type="number" id="altoDiseno" value="30" placeholder="0">
+                <span class="input-suffix">cm</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="anchoDiseno">Ancho del Diseño</label>
+            <div class="input-wrapper has-suffix">
+                <input type="number" id="anchoDiseno" value="20" placeholder="0">
+                <span class="input-suffix">cm</span>
+            </div>
+            <span class="help-text">Máximo de ancho: 57 cm</span>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="porcentaje">Margen de Ganancia Deseado</label>
+            <div class="input-wrapper has-suffix">
+                <input type="number" id="porcentaje" value="70" placeholder="0">
+                <span class="input-suffix">%</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions-group">
+        <button class="btn-submit" onclick="calcularPrecio()">Calcular Presupuesto</button>
+        <button class="btn-reset" onclick="resetearFormulario()">Limpiar</button>
+    </div>
+
+    <div class="results-box" id="resultados">
+        <div class="results-title">Desglose del Costeo</div>
+        
+        <div class="result-row">
+            <span class="label">Rendimiento por metro:</span>
+            <span class="value" id="cantDisenos">0 u.</span>
+        </div>
+        <div class="result-row">
+            <span class="label">Costo DTF por prenda:</span>
+            <span class="value" id="costoDtfUnitario">$0.00</span>
+        </div>
+        <div class="result-row">
+            <span class="label">Costo Neto de Fabricación:</span>
+            <span class="value" id="costoTotalProd">$0.00</span>
+        </div>
+        <div class="result-row">
+            <span class="label">Utilidad neta calculada:</span>
+            <span class="value" id="gananciaMonto">$0.00</span>
+        </div>
+        
+        <div class="result-row highlight-total">
+            <span class="label">PRECIO SUGERIDO DE VENTA</span>
+            <span class="value" id="precioVenta">$0.00</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calcularPrecio() {
+        const costoDtfMetro = parseFloat(document.getElementById('costoDtf').value) || 0;
+        const costoRemeraBase = parseFloat(document.getElementById('costoRemera').value) || 0;
+        const altoDiseno = parseFloat(document.getElementById('altoDiseno').value) || 0;
+        const anchoDiseno = parseFloat(document.getElementById('anchoDiseno').value) || 0;
+        const porcentajeGanancia = parseFloat(document.getElementById('porcentaje').value) || 0;
+
+        if(altoDiseno <= 0 || anchoDiseno <= 0) {
+            alert("Por favor, ingresa dimensiones válidas para el diseño.");
+            return;
+        }
+        if(anchoDiseno > 57) {
+            alert("El ancho del diseño no puede exceder el límite físico del rollo (57 cm).");
+            return;
+        }
+
+        const altoDtfTotal = 100;
+        const anchoDtfTotal = 57;
+
+        const cantidadAncho = Math.floor(anchoDtfTotal / anchoDiseno);
+        const cantidadAlto = Math.floor(altoDtfTotal / altoDiseno);
+        let totalDisenos = cantidadAncho * cantidadAlto;
+
+        if (totalDisenos === 0) {
+            if (anchoDiseno <= anchoDtfTotal && altoDiseno <= altoDtfTotal) {
+                totalDisenos = 1;
+            } else {
+                alert("El diseño supera las medidas de la plancha completa de 100x57cm.");
+                return;
+            }
+        }
+
+        const costoDtfPorRemera = costoDtfMetro / totalDisenos;
+        const costoTotalProduccion = costoRemeraBase + costoDtfPorRemera;
+        const montoGanancia = costoTotalProduccion * (porcentajeGanancia / 100);
+        const precioFinalVenta = costoTotalProduccion + montoGanancia;
+
+        // Inyectar datos formateados
+        document.getElementById('cantDisenos').innerText = totalDisenos + " u.";
+        document.getElementById('costoDtfUnitario').innerText = "$ " + costoDtfPorRemera.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('costoTotalProd').innerText = "$ " + costoTotalProduccion.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('gananciaMonto').innerText = "$ " + montoGanancia.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('precioVenta').innerText = "$ " + precioFinalVenta.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+        // Mostrar con animación smooth
+        const contenedorResultados = document.getElementById('resultados');
+        contenedorResultados.style.display = 'block';
+        setTimeout(() => {
+            contenedorResultados.classList.add('show');
+        }, 10);
+    }
+
+    function resetearFormulario() {
+        document.getElementById('costoDtf').value = '';
+        document.getElementById('costoRemera').value = '';
+        document.getElementById('altoDiseno').value = '';
+        document.getElementById('anchoDiseno').value = '';
+        document.getElementById('porcentaje').value = '';
+
+        const contenedorResultados = document.getElementById('resultados');
+        contenedorResultados.classList.remove('show');
+        setTimeout(() => {
+            contenedorResultados.style.display = 'none';
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
